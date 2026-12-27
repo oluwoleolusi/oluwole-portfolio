@@ -1,161 +1,44 @@
 # Oluwole Olusi — Portfolio
 
-Personal portfolio website for Oluwole Olusi, showcasing selected web development and design work through four project case studies:
+Source for [oluwoleolusi.live](https://oluwoleolusi.live): the portfolio of Oluwole Olusi, independent product engineer.
 
-- Lagos Bistro — Premium Nigerian restaurant website
-- Kora — Contemporary African fashion/lifestyle e-commerce website
-- Northstar Creative — Independent creative/design studio website
-- TaskFlow — SaaS task-management dashboard
-
-The portfolio is built as a React application and includes the four project demos as static builds served from `/demos/`.
+It presents four featured products (Agoyin Sauce Special, Personal Calorie Tracker, ORENIA, Wolei Sway) as case studies, plus four earlier frontend concept builds (Kora, Northstar Creative, TaskFlow, Lagos Bistro) served as static demos under `/demos/`.
 
 ## Stack
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- Netlify Forms
+React 18 · TypeScript · Vite · Tailwind CSS · React Router · Netlify (hosting and Forms) · Playwright and axe (tests)
 
-## Getting started
-
-Clone the repository and install the dependencies:
+## Commands
 
 ```bash
-npm install
+npm ci               # install from the lockfile
+npm run dev          # development server
+npm run lint         # ESLint
+npm run build        # type-check and production build to dist/
+npm run test:e2e     # browser tests against the production build (run `npm run build` first)
+npm run check        # lint, build and browser tests
+```
 
-Start the development server:
+The browser tests need Playwright's Chromium once: `npx playwright install chromium`.
 
-npm run dev
+## Where things live
 
-Vite will provide the local development URL in the terminal.
+| Path | Contents |
+| --- | --- |
+| `src/data/projects.ts` | All project content: featured case studies and concept builds |
+| `src/data/site.ts` | Owner details, navigation, approach steps, capabilities, contact form options |
+| `src/pages/` | Home, Work, case study, About, Contact, 404 |
+| `src/components/` | Layout, project compositions, screenshot and portrait images, contact form |
+| `public/images/projects/<slug>/` | Screenshots: `.webp` (1600w and `-960` for desktop, 780w for phone) with `.jpg` fallbacks |
+| `public/demos/` | Compiled concept demo builds. Do not edit; rebuild from each demo's own repository |
+| `public/fonts/` | Self-hosted Fraunces (SIL OFL), preloaded from `index.html` |
+| `tests/e2e/` | Playwright suite: rendering, accessibility (axe, WCAG 2.2 AA), links, routing, menu, contact form |
+| `docs/PORTFOLIO.md` | Positioning, content model, design system, screenshot inventory and deployment notes |
 
-Production build
+## Contact form
 
-Build the portfolio for production:
+Netlify Forms, with client-side validation and a honeypot. The hidden form in `index.html` must keep the same field names as `src/components/ui/ContactForm.tsx` (a test checks this). The browser tests intercept the submission, so running them never sends a real enquiry.
 
-npm run build
+## Deployment
 
-Preview the production build locally:
-
-npm run preview
-Deployment
-
-The portfolio is deployed on Netlify and connected directly to this GitHub repository.
-
-The production deployment follows this workflow:
-
-GitHub (main)
-     ↓
-Netlify
-     ↓
-npm run build
-     ↓
-dist/
-     ↓
-Production site
-
-Pushing a new commit to main automatically triggers a new Netlify deployment.
-
-Build configuration is defined in netlify.toml:
-
-Build command: npm run build
-Publish directory: dist
-
-The project also includes the necessary SPA redirect configuration for client-side React Router routes.
-
-Project structure
-src/
-├── components/
-│   ├── layout/
-│   │   ├── Header
-│   │   ├── Footer
-│   │   └── ScrollToTop
-│   ├── project/
-│   │   ├── ProjectRow
-│   │   └── ProjectNav
-│   └── ui/
-│       ├── ContactForm
-│       └── ScreenshotFrame
-├── data/
-│   ├── projects.ts
-│   ├── services.ts
-│   ├── site.ts
-│   └── skills.ts
-├── pages/
-├── types/
-├── App.tsx
-├── index.css
-└── main.tsx
-
-public/
-├── demos/
-│   ├── lagos-bistro/
-│   ├── kora/
-│   ├── northstar/
-│   └── taskflow/
-├── images/
-│   └── projects/
-│       ├── lagos-bistro/
-│       ├── kora/
-│       ├── northstar/
-│       └── taskflow/
-├── favicon.svg
-└── _redirects
-Project data
-
-The case studies are defined centrally in:
-
-src/data/projects.ts
-
-This includes project titles, descriptions, capabilities, technologies, screenshots, and demo paths.
-
-Other centralized content includes:
-
-src/data/site.ts — site information, contact details, navigation, and contact form options
-src/data/skills.ts — technical and design skills
-src/data/services.ts — services and capabilities
-Project demos
-
-The four project demos are served from the portfolio under:
-
-/demos/lagos-bistro/
-/demos/kora/
-/demos/northstar/
-/demos/taskflow/
-
-Each demo is a compiled static build of its respective React application.
-
-The project applications use their own routing and Vite base paths so that they can operate correctly when served from these nested URLs.
-
-Contact form
-
-The contact form uses Netlify Forms for submission handling.
-
-It includes:
-
-Client-side validation
-Name, email, and message fields
-Optional project type
-Submission/loading state
-Success and error states
-Netlify's honeypot spam protection
-
-No custom backend is required for the contact form.
-
-Updating the site
-
-For normal portfolio changes:
-
-git add .
-git commit -m "Describe the change"
-git push
-
-Pushing to main triggers a new Netlify production deployment automatically.
-
-For changes to case-study content, project information, skills, services, or contact details, update the relevant files in src/data/.
-
-For changes to the portfolio UI or behavior, edit the appropriate components or pages under src/.
-
-
+Netlify builds `main` automatically (`npm run build`, publish `dist`). See `docs/PORTFOLIO.md` for the site identity and rollback steps.
