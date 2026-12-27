@@ -1,12 +1,17 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+/** New route: start at the top. Hash link (e.g. /#approach): scroll to that section. */
 export default function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+      return
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }

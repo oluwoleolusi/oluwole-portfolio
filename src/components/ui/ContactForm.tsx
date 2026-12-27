@@ -71,12 +71,9 @@ export default function ContactForm() {
     setErrors(validation)
 
     if (Object.keys(validation).length > 0) {
-      const firstInvalid =
-        formRef.current?.querySelector<HTMLElement>(
-          '[aria-invalid="true"]',
-        )
-
-      firstInvalid?.focus()
+      // Field ids match the form keys; read from the fresh result, not the not-yet-rendered DOM.
+      const firstInvalid = Object.keys(validation)[0]
+      formRef.current?.querySelector<HTMLElement>(`#${firstInvalid}`)?.focus()
       return
     }
 
@@ -113,9 +110,9 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div role="status" aria-live="polite">
-        <p className="eyebrow">Message sent</p>
+        <p className="label-signal">Message sent</p>
 
-        <p className="mt-4 max-w-[42ch] text-2xl leading-snug tracking-tightish sm:text-3xl">
+        <p className="mt-4 max-w-[24ch] font-display text-[2rem] leading-tight">
           Thanks, {form.name.split(' ')[0]} — I’ll get back to you shortly.
         </p>
 
@@ -140,7 +137,7 @@ export default function ContactForm() {
   }
 
   const fieldClass = (hasError: boolean) =>
-    `field-input ${hasError ? 'border-red-400' : ''}`
+    `field-input ${hasError ? 'border-signal' : ''}`
 
   return (
     <form
@@ -191,7 +188,7 @@ export default function ContactForm() {
         />
 
         {errors.name && (
-          <p id="name-error" className="mt-2 text-sm text-red-500">
+          <p id="name-error" className="mt-2 text-sm text-signal">
             {errors.name}
           </p>
         )}
@@ -217,7 +214,7 @@ export default function ContactForm() {
         />
 
         {errors.email && (
-          <p id="email-error" className="mt-2 text-sm text-red-500">
+          <p id="email-error" className="mt-2 text-sm text-signal">
             {errors.email}
           </p>
         )}
@@ -265,7 +262,7 @@ export default function ContactForm() {
         />
 
         {errors.message && (
-          <p id="message-error" className="mt-2 text-sm text-red-500">
+          <p id="message-error" className="mt-2 text-sm text-signal">
             {errors.message}
           </p>
         )}
@@ -275,7 +272,7 @@ export default function ContactForm() {
       {status === 'error' && (
         <div
           role="alert"
-          className="text-sm leading-relaxed text-red-500"
+          className="text-sm leading-relaxed text-signal"
         >
           Something went wrong while sending your message. Please try again,
           or email me directly at oluwole.olusi@gmail.com.

@@ -8,25 +8,25 @@ interface Props {
 
 export default function ProjectNav({ previous, next }: Props) {
   return (
-    <div className="grid border-t border-line sm:grid-cols-2">
+    <nav aria-label="More projects" className="grid border-t border-line sm:grid-cols-2">
       <Link
         to={`/work/${previous.slug}`}
-        className="group border-b border-line px-6 py-10 transition-colors hover:bg-paper sm:border-b-0 sm:border-r sm:px-10"
+        className="group border-b border-line px-5 py-10 transition-colors hover:bg-paper-deep sm:border-b-0 sm:border-r sm:px-10"
       >
-        <p className="eyebrow">Previous</p>
-        <p className="mt-3 text-2xl tracking-tightish transition-colors group-hover:text-ink-soft sm:text-3xl">
+        <span className="label">← Previous</span>
+        <span className="mt-3 block font-display text-[1.75rem] leading-tight transition-colors group-hover:text-signal sm:text-[2.25rem]">
           {previous.title}
-        </p>
+        </span>
       </Link>
       <Link
         to={`/work/${next.slug}`}
-        className="group px-6 py-10 text-right transition-colors hover:bg-paper sm:px-10"
+        className="group px-5 py-10 text-right transition-colors hover:bg-paper-deep sm:px-10"
       >
-        <p className="eyebrow">Next</p>
-        <p className="mt-3 text-2xl tracking-tightish transition-colors group-hover:text-ink-soft sm:text-3xl">
+        <span className="label">Next →</span>
+        <span className="mt-3 block font-display text-[1.75rem] leading-tight transition-colors group-hover:text-signal sm:text-[2.25rem]">
           {next.title}
-        </p>
+        </span>
       </Link>
-    </div>
+    </nav>
   )
 }

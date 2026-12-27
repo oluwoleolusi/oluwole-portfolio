@@ -1,3 +1,44 @@
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* Fraunces (SIL OFL 1.1, see /fonts/Fraunces-OFL.txt), self-hosted at stable paths so index.html can preload it. */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-ext-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1D9-1DA, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E43, U+1E46-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E5F, U+1E62-1E65, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EA7, U+1EAA-1EAD, U+1EB8-1EB9, U+1EBE-1EC1, U+1EC4-1EC7, U+1ECC-1ECD, U+1ED0-1ED3, U+1ED6-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-ext-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1D9-1DA, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E43, U+1E46-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E5F, U+1E62-1E65, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EA7, U+1EAA-1EAD, U+1EB8-1EB9, U+1EBE-1EC1, U+1EC4-1EC7, U+1ECC-1ECD, U+1ED0-1ED3, U+1ED6-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,22 +46,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
-  h1, h2, h3, h4 {
-    @apply font-semibold tracking-tightish text-ink;
+  h1, h2, h3 {
+    @apply font-display font-normal text-ink;
+    font-optical-sizing: auto;
   }
 
   ::selection {
-    @apply bg-ink text-paper;
+    @apply bg-signal text-paper;
   }
 
   :focus-visible {
-    outline: 2px solid #151412;
+    outline: 2px solid #B3361A;
     outline-offset: 3px;
   }
 
@@ -36,27 +79,46 @@
 
 @layer components {
   .container-folio {
-    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12;
   }
 
   .section-pad {
     @apply py-20 sm:py-28;
   }
 
+  /* Mono annotation label: ROLE, STATUS, 01 / PROBLEM */
+  .label {
+    @apply font-mono text-meta uppercase text-ink-faint;
+  }
+
+  .label-signal {
+    @apply font-mono text-meta uppercase text-signal;
+  }
+
+  .lede {
+    @apply text-[1.125rem] leading-relaxed text-ink-soft sm:text-[1.25rem];
+  }
+
+  .body-copy {
+    @apply text-[1.0625rem] leading-[1.7] text-ink-soft;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-ink px-7 py-3.5 text-[0.8rem] uppercase tracking-wideish text-paper
-           transition-colors duration-300 ease-folio hover:bg-ink-soft
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[0.95rem] font-medium text-paper
+           transition-colors duration-300 ease-folio hover:bg-signal
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border border-ink px-7 py-3.5 text-[0.8rem] uppercase tracking-wideish text-ink
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink px-7 py-3 text-[0.95rem] font-medium text-ink
            transition-colors duration-300 ease-folio hover:bg-ink hover:text-paper
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-[0.8rem] uppercase tracking-wideish text-ink;
+    @apply inline-flex items-center gap-2 font-medium underline decoration-1 underline-offset-[6px]
+           transition-colors hover:decoration-signal;
+    text-decoration-color: currentColor;
   }
 
   .link-arrow .arrow {
@@ -67,16 +129,35 @@
     @apply translate-x-1;
   }
 
-  .eyebrow {
-    @apply text-[0.75rem] uppercase tracking-wider2 text-ink-soft;
-  }
-
   .field-input {
-    @apply w-full border border-line bg-transparent px-4 py-3 text-[0.95rem] text-ink outline-none transition-colors
+    @apply w-full rounded-lg border border-ink/25 bg-paper px-4 py-3 text-[1rem] text-ink outline-none transition-colors
            placeholder:text-ink-faint focus:border-ink;
   }
 
   .field-label {
-    @apply text-[0.75rem] uppercase tracking-wideish text-ink-soft;
+    @apply mb-2 block font-mono text-meta uppercase text-ink-soft;
+  }
+
+  .shot {
+    @apply overflow-hidden rounded-[10px] bg-paper-deep ring-1 ring-ink/10;
+  }
+
+  .shot-phone {
+    @apply overflow-hidden rounded-[22px] bg-paper-deep shadow-[0_24px_48px_-24px_rgba(23,21,15,0.35)] ring-1 ring-ink/10;
+  }
+
+  .rise {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
