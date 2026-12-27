@@ -33,7 +33,7 @@ Performance
 - [x] Lighthouse mobile ≥ 90 locally on home, work and a case study; A11y/BP/SEO 100; CLS ≤ 0.1; no WebGL; fonts subset and preloaded.
 
 Deployment
-- [ ] Clean install, lint, typecheck, build, e2e green; build scan clean; push branch; fast-forward `main`; Netlify deploy ready; production smoke and screenshots; production Lighthouse sample.
+- [x] Clean install, lint, typecheck, build, e2e green; build scan clean; push branch; fast-forward `main`; Netlify deploy ready; production smoke and screenshots; production Lighthouse sample.
 
 ## Log
 
@@ -41,3 +41,4 @@ Deployment
 - 27 Dec: system built (Bricolage Grotesque and Newsreader subset and self-hosted; Fraunces, Instrument Sans and Plex removed). Specimen hero, four themed chapters, approach lanes, pinned case-study decisions, concept index, dark About and Contact rooms.
 - 27 Dec: critique passes at 1440 and 390, then every route. Agoyin phone moved clear of the storefront headline; Wolei chapter recomposed as a poster (it read as page chrome when full-width); pins offset beside the controls they annotate instead of covering them.
 - 27 Dec: sweep at all nine widths, with no overflow. e2e 112 passed (new tests for the hero sentence, lanes, pins and motion). Lighthouse mobile 97–100 with A11y, BP and SEO at 100 and CLS 0; `/work` LCP down from 2.5 s to 0.8 s.
+- 27 Dec: shipped. `main` fast-forwarded 59d856a → 79bb43d; Netlify deploy `6b315630d8797993a86bd0f8` ready. Production: all routes 200, same asset hashes as the local build, no prototypes shipped, font cache headers intact. e2e against production: 112 passed. Lighthouse mobile on production home over five runs: 89–98, median 94 (the previous deploy, measured the same way, had a median of 83). Rollback target: deploy `6b313f599be7c5e2a473c6f5` (commit 59d856a).

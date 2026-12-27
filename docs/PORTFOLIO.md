@@ -91,6 +91,7 @@ These are lab numbers, not field Core Web Vitals.
 - **Netlify site:** `lucky-kleicha-c3637e`, site ID `d4c4b203-2707-4c9d-919a-dea328b259cd`, custom domain `oluwoleolusi.live`. Git-connected; production branch `main`; build `npm run build`; publish `dist`.
 - **Deploy:** merge to `main` and push. Netlify builds automatically. Check with `netlify api listSiteDeploys --data '{"site_id":"d4c4b203-2707-4c9d-919a-dea328b259cd","per_page":3}'`.
 - **Rollback:** Netlify UI → Deploys → choose the last good deploy → “Publish deploy”. Or with the CLI: `netlify api restoreSiteDeploy --data '{"site_id":"d4c4b203-2707-4c9d-919a-dea328b259cd","deploy_id":"<id>"}'`. Then revert the commit on `main` so the next build doesn't republish it.
+- The V2 visual overhaul shipped as deploy `6b315630d8797993a86bd0f8` (commit `79bb43d`); its rollback target is `6b313f599be7c5e2a473c6f5` (commit `59d856a`).
 - The pre-overhaul production deploy was `6ab48910439b650008e3810b` (commit `c3096ee`).
 
 ## 7. Known limitations
