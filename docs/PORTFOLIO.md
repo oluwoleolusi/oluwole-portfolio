@@ -41,11 +41,13 @@ Re-check status labels whenever a project changes stage.
 
 ## 3. Design system
 
-- **Type:** Fraunces Variable (display, self-hosted in `public/fonts`, Latin files preloaded), Instrument Sans Variable (body), IBM Plex Mono (metadata labels). Sizes `mega`, `huge`, `big`, `meta` in `tailwind.config.js`.
-- **Colour:** paper `#F2EEE5`, paper-deep `#E8E1D3`, ink `#17150F`, ink-soft `#57514A` (6.8:1 on paper), ink-faint `#69625A` (4.6:1, labels only), signal vermilion `#B3361A` (5.1:1), signal-light `#FF8A65` on ink, live green `#2C6E49`.
-- **Components:** `.label` / `.label-signal` (mono annotations, `01 / PROBLEM` decision-trace motif), `.btn-primary`, `.btn-secondary`, `.link-arrow`, `.shot` / `.shot-phone` frames, `StatusTag`, `FeaturedWork`, `ConceptCard`, `ScreenshotFrame`, `Portrait`, `ContactClose`.
-- **Motion:** a single 700 ms rise on hero entry, hover lifts on images. Everything collapses under `prefers-reduced-motion`. No scroll-driven reveals, so content is never hidden.
-- **Accessibility:** skip link, visible focus (vermilion outline), closed mobile menu is `inert` and `visibility: hidden`, Escape closes it, link names include their visible text, form errors move focus to the first invalid field, 24px minimum targets.
+Full rationale in `VISUAL-DIRECTION.md`.
+
+- **Type:** Bricolage Grotesque variable (opsz, wght 400–780, wdth 75–100), subset to Latin and self-hosted at `public/fonts/bricolage-grotesque.woff2` (113 KB, preloaded). Newsreader italic (static wght 440, 22 KB) for pinned notes only. Display: `.display` (wdth 76%, weight 740). Sizes `mega`, `huge`, `big`, `lede`, `small` in `tailwind.config.js`.
+- **Colour:** paper `#F3F2EE`, ink `#131210` (16.7:1), ink-soft `#4D4B46` (7.8:1), ink-faint `#66635C` (5.4:1), dark room `#121110`, marker `#FFDD33` (pins, highlights, focus, hover), error `#A3241C`. Project environments: agoyin, cal, orenia (with gold grid), wolei, set in `src/lib/themes.ts`.
+- **Components:** `Specimen` (hero), `Chapter` (four layouts: Lead, Phones, Split, Stage), `Lanes` (approach diagram), `Pinned` (decisions on a real screen), `ConceptIndex`, `ScreenshotFrame`, `Portrait`, `ContactClose`, `ProjectNav`. CSS: `.btn-solid`, `.btn-line`, `.link`, `.field`, `.shot`, `.shot-phone`, `.pin`, `.note`, scopes `.on-dark` / `.on-light`.
+- **Motion:** `settle` (hero chips, once) and `drift` (CSS scroll-linked parallax on chapter images). Both only under `prefers-reduced-motion: no-preference`; content is never hidden waiting for motion.
+- **Accessibility:** skip link, 3px focus outline per scope, closed mobile menu is `inert`, Escape closes it, the hero is announced as its plain sentence, pins are decorative with notes as an ordered list, form errors move focus to the first invalid field, primary targets 44px.
 
 ## 4. Screenshot inventory
 
@@ -57,6 +59,7 @@ Format: desktop `{name}.webp` 1600×1000 + `{name}-960.webp` + `{name}.jpg`; pho
 | `calorie-tracker` | today, add-food, history, validation | Public web app in a throwaway browser profile, all backend requests blocked, four synthetic meals entered locally. Progress and target screens excluded (personal defaults in the build) |
 | `orenia` | dashboard, products, inventory, receive, variations, reports, mobile, mobile-products | Local-only Supabase stack (separate project id and ports), synthetic business “Demo Jewellery Studio”, data entered through the real Receive stock and Sales flows; stack and volumes deleted afterwards |
 | `wolei-sway` | home, music, collaborations, release, home-mobile, music-mobile | Public site, read-only |
+| `chips` | me, orenia, agoyin, cal, wolei | Small crops of the screenshots above (and the portrait) used inline in the hero headline, about 51 KB in total |
 | `kora`, `lagos-bistro`, `northstar`, `taskflow` | primary, secondary, interaction, mobile | Original JPEGs kept (high quality, accurate); WebP copies added |
 
 Capture scripts were run from a scratch area and are not part of this repository. To recapture: same viewports, `reducedMotion: 'reduce'`, block every non-GET request against live sites, and use synthetic data only.
@@ -64,15 +67,20 @@ Capture scripts were run from a scratch area and are not part of this repository
 ## 5. Verification (27 Dec 2026)
 
 - `npm ci`, `npm run lint` (no issues), `npm run build` (type-check and build pass).
-- `npm run test:e2e`: 84 passed, 4 skipped by design (desktop-only or mobile-only tests), across 1440×1000, 1280×800, 390×844 and 320×640. Covers all 12 routes: one h1, unique title, description and canonical, no horizontal overflow, all visible images load, alt text, no private repo links, axe WCAG 2.2 AA with zero violations, no console errors. Also internal links, 404 and redirects, demo builds served, sitemap, Approach anchor, mobile menu, skip link and focus, contact form validation and an intercepted Netlify submission.
+- `npm run test:e2e`: 112 passed (after the V2 visual overhaul; 84 before it), 4 skipped by design (desktop-only or mobile-only tests), across 1440×1000, 1280×800, 390×844 and 320×640. Covers all 12 routes: one h1, unique title, description and canonical, no horizontal overflow, all visible images load, alt text, no private repo links, axe WCAG 2.2 AA with zero violations, no console errors. Also the hero's accessible sentence, the approach lanes, pinned decisions on every featured case study with no duplicated visible screenshot, hero content visible with motion allowed, internal links, 404 and redirects, demo builds served, sitemap, Approach anchor, mobile menu, skip link and focus, contact form validation and an intercepted Netlify submission.
 - Lighthouse 13.9.1 lab, local production build (mobile = simulated slow 4G with 4× CPU throttle; desktop preset):
+
+After the V2 visual overhaul:
 
 | Route | Mobile P / A / BP / SEO | Mobile LCP · TBT · CLS | Desktop P |
 | --- | --- | --- | --- |
-| `/` | 94 / 100 / 100 / 100 | 0.8 s · 280 ms · 0 | 100 |
-| `/work` | 95–97 / 100 / 100 / 100 | 2.5 s · 120–200 ms · 0 | 100 |
-| `/work/orenia` | 97 / 100 / 100 / 100 | 0.8 s · 200 ms · 0 | 100 |
-| `/contact` | 100 / 100 / 100 / 100 | 0.8 s · 30 ms · 0 | 100 |
+| `/` | 97 / 100 / 100 / 100 | 0.8 s · 200 ms · 0 | 100 |
+| `/work` | 100 / 100 / 100 / 100 | 0.8 s · 70 ms · 0 | — |
+| `/work/agoyin-sauce-special` | 97 / 100 / 100 / 100 | 0.8 s · 200 ms · 0 | 100 |
+| `/about` | 99 / 100 / 100 / 100 | 1.8 s · 90 ms · 0 | 100 |
+| `/contact` | 100 / 100 / 100 / 100 | 0.8 s · 70 ms · 0 | — |
+
+Lighthouse 13 also reports an experimental “Agentic Browsing” category (llms.txt, ARD manifest); it is not a target and is not addressed.
 
 These are lab numbers, not field Core Web Vitals.
 
@@ -88,5 +96,5 @@ These are lab numbers, not field Core Web Vitals.
 ## 7. Known limitations
 
 - Social previews use one site-wide Open Graph image and description: crawlers don't run JavaScript, so per-route titles reach search engines but not link-preview cards.
-- `/work` mobile LCP sits at the 2.5 s lab threshold under simulated slow 4G.
+- The only portrait source is 651×651; a higher-resolution original would sharpen the About hero on large screens.
 - The four concept demos are compiled builds; `npm run lint` skips `public/demos`.

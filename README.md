@@ -31,7 +31,7 @@ The browser tests need Playwright's Chromium once: `npx playwright install chrom
 | `src/components/` | Layout, project compositions, screenshot and portrait images, contact form |
 | `public/images/projects/<slug>/` | Screenshots: `.webp` (1600w and `-960` for desktop, 780w for phone) with `.jpg` fallbacks |
 | `public/demos/` | Compiled concept demo builds. Do not edit; rebuild from each demo's own repository |
-| `public/fonts/` | Self-hosted Fraunces (SIL OFL), preloaded from `index.html` |
+| `public/fonts/` | Self-hosted, subset Bricolage Grotesque (preloaded from `index.html`) and Newsreader italic, both SIL OFL |
 | `tests/e2e/` | Playwright suite: rendering, accessibility (axe, WCAG 2.2 AA), links, routing, menu, contact form |
 | `docs/PORTFOLIO.md` | Positioning, content model, design system, screenshot inventory and deployment notes |
 
