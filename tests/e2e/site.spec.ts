@@ -41,12 +41,20 @@ for (const path of pages) {
         () =>
           page.$$eval('img', (imgs) =>
             // Images hidden at this breakpoint (display: none) are never fetched, by design.
-            imgs.filter((i) => i.checkVisibility() && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src),
+            // Lazy images inside a horizontal swipe row load as they are swiped toward, so only those within the viewport's width are due.
+            imgs
+              .filter((i) => {
+                const r = i.getBoundingClientRect()
+                return i.checkVisibility() && r.right > 0 && r.left < window.innerWidth
+              })
+              .filter((i) => !i.complete || i.naturalWidth === 0)
+              .map((i) => i.currentSrc || i.src),
           ),
         { message: 'images that failed to load', timeout: 10_000 },
       )
       .toEqual([])
-    const missingAlt = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.alt).length)
+    // Every image declares alt; decorative ones use alt="" deliberately.
+    const missingAlt = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.hasAttribute('alt')).length)
     expect(missingAlt).toBe(0)
 
     const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href') ?? ''))
@@ -176,4 +184,44 @@ test('the static Netlify form matches the React form fields', async () => {
   for (const name of ['form-name', 'name', 'email', 'projectType', 'message', 'bot-field', 'subject']) {
     expect(html).toContain(`name="${name}"`)
   }
+})
+
+test('hero sentence reads as plain text to assistive tech', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('I turn complex ideas into clear, working products.')
+  // The inline work is a pointer shortcut only; the same projects are linked properly below.
+  for (const chip of await page.locator('h1 a').all()) await expect(chip).toHaveAttribute('tabindex', '-1')
+})
+
+test('approach shows judgement on every stage and agents only from stage three', async ({ page }) => {
+  await page.goto('/')
+  const stages = page.locator('#approach ol > li')
+  await expect(stages).toHaveCount(5)
+  for (let i = 0; i < 5; i++) await expect(stages.nth(i).getByText('My judgement')).toBeAttached()
+  await expect(stages.nth(0)).toContainText('Not delegated.')
+  await expect(stages.nth(2)).not.toContainText('Not delegated.')
+})
+
+for (const slug of ['agoyin-sauce-special', 'calorie-tracker', 'orenia', 'wolei-sway']) {
+  test(`${slug} pins its decisions to a real screen`, async ({ page }) => {
+    await page.goto(`/work/${slug}`)
+    const notes = page.locator('figure figcaption ol > li')
+    expect(await notes.count()).toBeGreaterThanOrEqual(2)
+    // One marker on the image per note.
+    expect(await page.locator('figure .pin[aria-hidden="true"]').count()).toBe((await notes.count()) * 2)
+    // No screenshot is shown twice (breakpoint-specific copies are display: none, so only visible ones count).
+    const srcs = await page.$$eval('main img', (imgs) => imgs.filter((i) => i.checkVisibility()).map((i) => i.getAttribute('src')))
+    expect(srcs.length).toBe(new Set(srcs).size)
+  })
+}
+
+test.describe('with motion allowed', () => {
+  test.use({ reducedMotion: 'no-preference' })
+  test('hero content is fully visible once settled, and nothing waits on animation', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: 'See the work' })).toBeVisible()
+    await page.waitForTimeout(1200)
+    const hidden = await page.$$eval('h1 img', (imgs) => imgs.filter((i) => getComputedStyle(i).opacity !== '1').length)
+    expect(hidden).toBe(0)
+  })
 })
