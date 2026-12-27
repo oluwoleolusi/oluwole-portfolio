@@ -4,7 +4,8 @@ import { getProjectBySlug, projects } from '../data/projects'
 import type { ConceptProject, FeaturedProject, Shot } from '../types'
 import ScreenshotFrame from '../components/ui/ScreenshotFrame'
 import ProjectNav from '../components/project/ProjectNav'
-import StatusTag from '../components/project/StatusTag'
+import Pinned from '../components/project/Pinned'
+import { oreniaGrid, themeClass } from '../lib/themes'
 import ContactClose from '../components/ui/ContactClose'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -29,46 +30,37 @@ export default function ProjectCaseStudy() {
 
 function BackLink() {
   return (
-    <Link to="/work" className="link-arrow text-[0.95rem] text-ink-soft">
-      <span className="arrow" aria-hidden="true">←</span> All work
+    <Link to="/work" className="link inline-block text-small font-semibold">
+      All work
     </Link>
   )
 }
 
-/** A numbered section: mono label in the left rail, content on the right. */
-function Section({ n, label, title, children }: { n: number; label: string; title?: string; children: ReactNode }) {
+/** A titled block on the shared editorial grid: heading in the rail, content in the column. */
+function Block({ title, children, wide = false }: { title: string; children: ReactNode; wide?: boolean }) {
   return (
-    <section className="container-folio grid gap-6 border-t border-line py-14 sm:py-16 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-3">
-        <p className="font-mono text-meta uppercase text-signal lg:sticky lg:top-24">
-          {String(n).padStart(2, '0')} / {label}
-        </p>
-      </div>
-      <div className="lg:col-span-8 lg:col-start-5">
-        {title && <h2 className="mb-6 text-big">{title}</h2>}
-        {children}
-      </div>
+    <section className="wrap grid gap-6 py-14 sm:py-16 lg:grid-cols-12 lg:gap-10">
+      <h2 className="display text-big lg:col-span-4">{title}</h2>
+      <div className={wide ? 'lg:col-span-8' : 'max-w-[64ch] lg:col-span-7 lg:col-start-6'}>{children}</div>
     </section>
   )
 }
 
-function Paras({ items }: { items: string[] }) {
+function Paras({ items, className = '' }: { items: string[]; className?: string }) {
   return (
-    <div className="max-w-[64ch] space-y-5">
+    <div className={`prose-col ${className}`}>
       {items.map((t) => (
-        <p key={t} className="body-copy">
-          {t}
-        </p>
+        <p key={t}>{t}</p>
       ))}
     </div>
   )
 }
 
-function Bullets({ items }: { items: string[] }) {
+function List({ items }: { items: string[] }) {
   return (
-    <ul className="max-w-[64ch] divide-y divide-line border-y border-line">
+    <ul className="border-t-2 border-ink">
       {items.map((t) => (
-        <li key={t} className="py-4 text-[1.02rem] leading-relaxed text-ink-soft">
+        <li key={t} className="tabular border-b border-line py-4 leading-relaxed text-ink-soft">
           {t}
         </li>
       ))}
@@ -76,7 +68,95 @@ function Bullets({ items }: { items: string[] }) {
   )
 }
 
-/** Desktop shots stand alone; consecutive phone shots are grouped to sit side by side. */
+/* ---------- Featured case study ---------- */
+
+function HeroMedia({ p }: { p: FeaturedProject }) {
+  const phone = p.previews.find((s) => s.kind === 'mobile')
+  if (p.cover.kind === 'mobile') {
+    const phones = heroShots(p)
+    return (
+      <div className={`mx-auto grid gap-3 sm:gap-8 ${phones.length > 2 ? 'grid-cols-3 lg:px-24' : 'max-w-[44rem] grid-cols-2'}`}>
+        {phones.map((s, i) => (
+          <ScreenshotFrame key={s.base} shot={s} priority={i === 0} className={['', 'mt-10 sm:mt-20', 'mt-20 sm:mt-40'][i]} sizes="(min-width: 1024px) 24vw, 31vw" />
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className="relative">
+      <ScreenshotFrame shot={p.cover} priority sizes="(min-width: 1520px) 1420px, 100vw" className="hidden sm:block" />
+      {/* Phones lead with the product's own phone screen rather than a shrunken desktop. */}
+      {phone && <ScreenshotFrame shot={phone} priority className="mx-auto w-[74%] max-w-[340px] sm:hidden" sizes="74vw" />}
+      {phone && (
+        <ScreenshotFrame
+          shot={phone}
+          className="absolute -bottom-12 right-6 hidden w-[19%] sm:block lg:-right-6"
+          sizes="19vw"
+        />
+      )}
+    </div>
+  )
+}
+
+function Header({ p }: { p: FeaturedProject }) {
+  const light = p.theme === 'orenia'
+  const soft = light ? 'text-ink-soft' : 'text-white/80'
+  return (
+    <header className={`relative overflow-x-clip ${themeClass[p.theme]}`}>
+      {p.theme === 'wolei' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[30%] h-[80%] w-[110%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(194,71,168,0.32),transparent)]"
+        />
+      )}
+      <div className="wrap relative pb-24 pt-10 sm:pt-14">
+        <BackLink />
+        <p className={`mt-10 text-small font-semibold ${soft}`}>{p.category}</p>
+        <h1 className="display mt-3 text-mega">{p.title}</h1>
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <p className={`max-w-[46ch] text-lede lg:col-span-6 ${light ? 'text-ink' : 'text-white'}`}>{p.tagline}</p>
+          <dl className={`grid grid-cols-2 gap-x-6 gap-y-4 text-small lg:col-span-5 lg:col-start-8 ${soft}`}>
+            {(
+              [
+                ['Status', p.status.label],
+                ['Period', p.period],
+                ['Role', p.role],
+                ['Platform', p.platform],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-semibold">{k}</dt>
+                <dd className={`mt-1 ${light ? 'text-ink' : 'text-white'}`}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {p.liveUrl && (
+          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-solid mt-10">
+            Visit {new URL(p.liveUrl).host}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+        <div className="mt-16">
+          <HeroMedia p={p} />
+        </div>
+      </div>
+    </header>
+  )
+}
+
+/** Shots shown in the header; the pinned shot is kept for its own section. */
+function heroShots(p: FeaturedProject): Shot[] {
+  return [p.cover, ...p.previews].filter((s) => s.base !== p.pinned.shot.base).slice(0, 3)
+}
+
+/** Every image appears once per page: the gallery skips what the header and the pinned section show. */
+function galleryShots(p: FeaturedProject): Shot[] {
+  const used = new Set([...heroShots(p), p.pinned.shot].map((s) => s.base))
+  return p.gallery.filter((s) => !used.has(s.base))
+}
+
+/** Desktop shots stand alone; consecutive phone shots sit together. */
 function groupShots(shots: Shot[]): Shot[][] {
   const groups: Shot[][] = []
   for (const s of shots) {
@@ -87,229 +167,267 @@ function groupShots(shots: Shot[]): Shot[][] {
   return groups
 }
 
-const phoneCols = ['', 'max-w-[20rem] grid-cols-1', 'max-w-[44rem] grid-cols-2', 'grid-cols-2 sm:grid-cols-3']
+function Caption({ shot, light }: { shot: Shot; light: boolean }) {
+  if (!shot.caption) return null
+  return <figcaption className={`mt-3 max-w-[60ch] text-small ${light ? 'text-ink-soft' : 'text-white/80'}`}>{shot.caption}</figcaption>
+}
 
-function Gallery({ groups }: { groups: Shot[][] }) {
+function PhoneRow({ shots, light }: { shots: Shot[]; light: boolean }) {
   return (
-    <div className="container-folio space-y-10 py-6 sm:space-y-14">
-      {groups.map((g) =>
-        g[0].kind === 'mobile' ? (
-          <div key={g[0].base} className="rounded-[14px] bg-paper-deep p-5 sm:p-10">
-            <div className={`mx-auto grid gap-4 sm:gap-8 ${phoneCols[Math.min(g.length, 3)]}`}>
-            {g.map((s) => (
-              <figure key={s.base}>
-                <ScreenshotFrame shot={s} />
-                {s.caption && <figcaption className="mt-3 text-[0.85rem] leading-snug text-ink-soft">{s.caption}</figcaption>}
-              </figure>
-            ))}
-            </div>
-          </div>
-        ) : (
-          <figure key={g[0].base}>
-            <ScreenshotFrame shot={g[0]} sizes="(min-width: 1360px) 1280px, 100vw" />
-            {g[0].caption && (
-              <figcaption className="mt-3 max-w-[70ch] font-mono text-meta uppercase text-ink-faint">{g[0].caption}</figcaption>
-            )}
-          </figure>
-        ),
-      )}
+    <div className={`mx-auto grid gap-5 sm:gap-10 ${shots.length > 1 ? 'max-w-[46rem] grid-cols-2' : 'max-w-[22rem]'}`}>
+      {shots.map((s) => (
+        <figure key={s.base}>
+          <ScreenshotFrame shot={s} sizes="(min-width: 768px) 22rem, 45vw" />
+          <Caption shot={s} light={light} />
+        </figure>
+      ))}
     </div>
+  )
+}
+
+/*
+ * Each product gets its own gallery rhythm:
+ * Agoyin and Wolei lead with an edge-to-edge image (appetite; stage); ORENIA is a measured grid on its
+ * gold rules; the calorie tracker is a single phone study set against its note.
+ */
+function Gallery({ p }: { p: FeaturedProject }) {
+  const light = p.theme === 'orenia'
+  const shots = galleryShots(p)
+  const groups = groupShots(shots)
+  const [first, ...rest] = groups
+
+  if (p.theme === 'cal') {
+    const s = shots[0]
+    if (!s) return null
+    return (
+      <section aria-label="Screens" className={themeClass.cal}>
+        <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="mx-auto w-[70%] max-w-[22rem] lg:col-span-4 lg:col-start-2 lg:w-full">
+            <ScreenshotFrame shot={s} sizes="(min-width: 1024px) 22rem, 70vw" />
+          </div>
+          <p className="display text-big lg:col-span-6 lg:col-start-7">{s.caption}</p>
+        </div>
+      </section>
+    )
+  }
+
+  if (p.theme === 'orenia') {
+    return (
+      <section
+        aria-label="Screens"
+        className={`${themeClass.orenia} ${oreniaGrid}`}
+      >
+        <div className="wrap grid gap-x-8 gap-y-14 py-20 md:grid-cols-2 lg:py-28">
+          {groups.map((g) =>
+            g[0].kind === 'mobile' ? (
+              <div key={g[0].base} className="md:col-span-2">
+                <PhoneRow shots={g} light />
+              </div>
+            ) : (
+              <figure key={g[0].base}>
+                <ScreenshotFrame shot={g[0]} sizes="(min-width: 768px) 46vw, 100vw" />
+                <Caption shot={g[0]} light />
+              </figure>
+            ),
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section aria-label="Screens" className={`relative overflow-x-clip ${themeClass[p.theme]}`}>
+      {first?.[0].kind === 'desktop' && (
+        <figure className="pt-0">
+          <ScreenshotFrame shot={first[0]} bare imgClassName="h-auto w-full" sizes="100vw" />
+          <div className="wrap">
+            <Caption shot={first[0]} light={light} />
+          </div>
+        </figure>
+      )}
+      <div className="wrap space-y-16 py-16 lg:space-y-24 lg:py-24">
+        {(first?.[0].kind === 'mobile' ? groups : rest).map((g, i) =>
+          g[0].kind === 'mobile' ? (
+            <PhoneRow key={g[0].base} shots={g} light={light} />
+          ) : (
+            <figure key={g[0].base} className={`lg:w-[78%] ${i % 2 ? 'lg:ml-auto' : ''}`}>
+              <ScreenshotFrame shot={g[0]} sizes="(min-width: 1024px) 78vw, 100vw" />
+              <Caption shot={g[0]} light={light} />
+            </figure>
+          ),
+        )}
+      </div>
+    </section>
   )
 }
 
 function Featured({ project: p }: { project: FeaturedProject }) {
   usePageMeta(`${p.title} — Case study — Oluwole Olusi`, p.tagline, `/work/${p.slug}`)
-  const meta: [string, ReactNode][] = [
-    ['Role', p.role],
-    ['Platform', p.platform],
-    ['Period', p.period],
-    ['Stack', p.stack.join(' · ')],
-  ]
-  const heroPhones = p.cover.kind === 'mobile'
-  const phoneHero = !heroPhones ? p.previews.find((s) => s.kind === 'mobile') : undefined
-  const groups = groupShots(p.gallery)
-  const half = Math.ceil(groups.length / 2)
+  const [lead, ...challengeRest] = p.challenge
 
   return (
     <>
-      <header className="container-folio pb-12 pt-12 sm:pt-16">
-        <BackLink />
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="label">{p.category}</span>
-              <StatusTag label={p.status.label} />
-            </div>
-            <h1 className="mt-5 text-mega">{p.title}</h1>
-            <p className="lede mt-6 max-w-[58ch]">{p.tagline}</p>
-            {p.liveUrl && (
-              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
-                Visit the live site ↗<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
-          <dl className="grid content-end gap-5 text-[0.95rem] lg:col-span-4">
-            {meta.map(([k, v]) => (
-              <div key={k} className="border-t border-line pt-3">
-                <dt className="label">{k}</dt>
-                <dd className="mt-1 leading-relaxed text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
+      <Header p={p} />
 
-      <div className="container-folio">
-        {heroPhones ? (
-          <div className="grid grid-cols-3 gap-3 rounded-[14px] bg-paper-deep p-4 sm:gap-8 sm:p-12 lg:px-32">
-            {[p.cover, ...p.previews].slice(0, 3).map((s, i) => (
-              <ScreenshotFrame key={s.base} shot={s} priority={i === 0} className={i === 1 ? 'mt-10' : ''} />
-            ))}
-          </div>
-        ) : (
-          <>
-            <ScreenshotFrame
-              shot={p.cover}
-              priority
-              sizes="(min-width: 1360px) 1280px, 100vw"
-              className={phoneHero ? 'hidden sm:block' : ''}
-            />
-            {/* Phones get the product's own phone composition instead of a shrunken desktop screen. */}
-            {phoneHero && (
-              <div className="rounded-[14px] bg-paper-deep px-12 py-8 sm:hidden">
-                <ScreenshotFrame shot={phoneHero} />
-              </div>
-            )}
-          </>
-        )}
+      <div className="border-b-2 border-ink bg-paper">
+        <p className="wrap py-6 leading-relaxed text-ink-soft">
+          <strong className="mr-2 bg-mark px-1.5 font-semibold text-ink">{p.status.label}</strong>
+          {p.status.note}
+        </p>
       </div>
 
-      <div className="container-folio mt-10">
-        <div className="flex flex-col gap-2 rounded-[10px] border border-ink/15 p-5 sm:flex-row sm:items-start sm:gap-6">
-          <p className="label shrink-0 pt-0.5">Status · {p.status.label}</p>
-          <p className="text-[0.98rem] leading-relaxed text-ink-soft">{p.status.note}</p>
+      {/* The problem: context in prose, the core challenge stated large. */}
+      <section className="wrap grid gap-12 py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
+        <div className="lg:col-span-5">
+          <h2 className="text-small font-semibold text-ink-soft">Context</h2>
+          <Paras items={p.context} className="mt-4 text-lede" />
         </div>
-      </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <h2 className="text-small font-semibold text-ink-soft">Challenge</h2>
+          <p className="display mt-4 text-big">{lead}</p>
+          {challengeRest.length > 0 && <Paras items={challengeRest} className="mt-6 text-ink-soft" />}
+        </div>
+      </section>
 
-      <div className="mt-16">
-        <Section n={1} label="Context">
-          <Paras items={p.context} />
-        </Section>
-        <Section n={2} label="Challenge">
-          <Paras items={p.challenge} />
-        </Section>
-        <Section n={3} label="Decisions" title="The calls that shaped it">
-          <div className="grid gap-px overflow-hidden rounded-[14px] bg-line sm:grid-cols-2">
+      {/* Signature: the decisions, pinned to the interface they shaped. */}
+      <section aria-labelledby="pinned-title" className="border-t-2 border-ink py-20 lg:py-28">
+        <div className="wrap">
+          <h2 id="pinned-title" className="display max-w-[18ch] text-huge">
+            Decisions, pinned to the interface.
+          </h2>
+          <div className="mt-14">
+            <Pinned pinned={p.pinned} />
+          </div>
+          <h3 className="mt-24 text-small font-semibold text-ink-soft">The calls that shaped it</h3>
+          <ul className="mt-6 grid gap-x-10 border-t-2 border-ink md:grid-cols-2">
             {p.decisions.map((dcs) => (
-              <div key={dcs.title} className="bg-paper p-6">
-                <h3 className="text-[1.3rem] leading-tight">{dcs.title}</h3>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">{dcs.body}</p>
-              </div>
+              <li key={dcs.title} className="border-b border-line py-7">
+                <h4 className="text-[1.3rem] font-semibold leading-tight">{dcs.title}</h4>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-soft">{dcs.body}</p>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <Gallery p={p} />
+
+      <div className="py-8">
+        <Block title="What was built">
+          <List items={p.built} />
+        </Block>
+        <Block title="Design">
+          <List items={p.design} />
+        </Block>
+        <Block title="Engineering">
+          <List items={p.engineering} />
+          <p className="mt-6 text-small text-ink-faint">{p.stack.join(', ')}</p>
+        </Block>
+      </div>
+
+      {/* Who did what, in the same three-part model as the homepage approach. */}
+      <section aria-labelledby="who-title" className="wrap py-16 lg:py-24">
+        <h2 id="who-title" className="display text-huge">
+          Who did what
+        </h2>
+        <dl className="mt-12 grid gap-3 lg:grid-cols-3">
+          <div className="bg-mark p-7">
+            <dt className="text-small font-semibold">I owned</dt>
+            <dd className="mt-3 text-[1.15rem] leading-snug">{p.ai.owned}</dd>
           </div>
-        </Section>
+          <div className="border-2 border-ink p-7">
+            <dt className="text-small font-semibold">AI agents helped with</dt>
+            <dd className="mt-3 text-[1.15rem] leading-snug">{p.ai.assisted}</dd>
+          </div>
+          <div className="on-dark bg-room p-7 text-room-text">
+            <dt className="text-small font-semibold text-room-soft">How it was verified</dt>
+            <dd className="mt-3 text-[1.15rem] leading-snug">{p.ai.verified}</dd>
+          </div>
+        </dl>
+      </section>
 
-        <Gallery groups={groups.slice(0, half)} />
-
-        <Section n={4} label="What was built">
-          <Bullets items={p.built} />
-        </Section>
-        <Section n={5} label="Design">
-          <Bullets items={p.design} />
-        </Section>
-
-        <Gallery groups={groups.slice(half)} />
-
-        <Section n={6} label="Engineering">
-          <Bullets items={p.engineering} />
-        </Section>
-        <Section n={7} label="AI-assisted workflow" title="Who did what">
-          <dl className="grid gap-px overflow-hidden rounded-[14px] bg-line md:grid-cols-3">
-            {(
-              [
-                ['Agents helped with', p.ai.assisted],
-                ['I owned', p.ai.owned],
-                ['How it was verified', p.ai.verified],
-              ] as const
-            ).map(([k, v]) => (
-              <div key={k} className="bg-paper p-6">
-                <dt className="label">{k}</dt>
-                <dd className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">{v}</dd>
-              </div>
+      <section aria-labelledby="outcome-title" className="wrap grid gap-8 pb-24 pt-8 lg:grid-cols-12 lg:gap-10 lg:pb-32">
+        <h2 id="outcome-title" className="display text-big lg:col-span-4">
+          Outcome
+        </h2>
+        <div className="lg:col-span-7 lg:col-start-6">
+          <ul className="space-y-4">
+            {p.outcome.map((o) => (
+              <li key={o} className="display text-[1.7rem] leading-[1.08] sm:text-[2.1rem]">
+                {o}
+              </li>
             ))}
-          </dl>
-        </Section>
-        <Section n={8} label="Outcome">
-          <Bullets items={p.outcome} />
-          {p.liveUrl && (
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="link-arrow mt-8 text-ink">
-              {p.liveUrl.replace('https://', '')} ↗<span className="sr-only"> (opens in a new tab)</span>
+          </ul>
+          {p.liveUrl ? (
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="link mt-10 inline-block text-[1.15rem] font-semibold">
+              {new URL(p.liveUrl).host}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          )}
-          {!p.liveUrl && (
-            <p className="mt-6 text-[0.95rem] leading-relaxed text-ink-faint">
+          ) : (
+            <p className="mt-10 text-ink-soft">
               This is a private application, so there is no public link or source. All screenshots use synthetic data.
             </p>
           )}
-        </Section>
-      </div>
+        </div>
+      </section>
     </>
   )
 }
+
+/* ---------- Concept build ---------- */
 
 function Concept({ project: p }: { project: ConceptProject }) {
   usePageMeta(`${p.title} — Concept build — Oluwole Olusi`, p.description, `/work/${p.slug}`)
   return (
     <>
-      <header className="container-folio pb-12 pt-12 sm:pt-16">
+      <header className="wrap pb-14 pt-10 sm:pt-14">
         <BackLink />
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <span className="label">{p.category}</span>
-          <StatusTag label="Concept" />
+        <p className="mt-10 text-small font-semibold text-ink-soft">{p.category}</p>
+        <h1 className="display mt-3 text-mega">{p.title}</h1>
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <p className="max-w-[46ch] text-lede lg:col-span-6">{p.description}</p>
+          <p className="max-w-[52ch] text-ink-soft lg:col-span-5 lg:col-start-8">
+            <strong className="mr-2 bg-mark px-1.5 font-semibold text-ink">Concept build</strong>
+            {p.limits}
+          </p>
         </div>
-        <h1 className="mt-5 text-huge">{p.title}</h1>
-        <p className="lede mt-6 max-w-[58ch]">{p.description}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href={p.demoPath} className="btn-primary">
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href={p.demoPath} className="btn-solid">
             Open the demo
           </a>
-          <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link-arrow text-ink">
-            View source ↗<span className="sr-only"> (opens in a new tab)</span>
+          <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link font-semibold">
+            View source on GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
-        <p className="mt-8 max-w-[64ch] rounded-[10px] border border-ink/15 p-5 text-[0.95rem] leading-relaxed text-ink-soft">
-          <span className="label mr-2">Concept build</span>
-          {p.limits}
-        </p>
       </header>
 
-      <div className="container-folio">
-        <ScreenshotFrame shot={p.shots.primary} priority sizes="(min-width: 1360px) 1280px, 100vw" />
+      <div className="wrap">
+        <ScreenshotFrame shot={p.shots.primary} priority sizes="(min-width: 1520px) 1420px, 100vw" />
       </div>
 
-      <div className="mt-16">
-        <Section n={1} label="Objective">
-          <Paras items={[p.objective]} />
-        </Section>
-        <Section n={2} label="What was built">
+      <div className="py-8">
+        <Block title="Objective">
+          <Paras items={[p.objective]} className="text-lede" />
+        </Block>
+        <Block title="What was built">
           <Paras items={[p.whatWasBuilt]} />
-        </Section>
+        </Block>
       </div>
 
-      <div className="container-folio grid gap-6 py-6 sm:grid-cols-2">
+      <div className="wrap grid gap-6 sm:grid-cols-2">
         <ScreenshotFrame shot={p.shots.secondary} sizes="(min-width: 640px) 50vw, 100vw" />
         <ScreenshotFrame shot={p.shots.interaction} sizes="(min-width: 640px) 50vw, 100vw" />
       </div>
 
-      <Section n={3} label="Practised">
-        <div className="grid gap-10 sm:grid-cols-[1fr_auto]">
-          <div className="space-y-8">
-            <Bullets items={p.capabilities} />
-            <p className="font-mono text-meta uppercase text-ink-faint">{p.technologies.join(' · ')}</p>
+      <Block title="Practised" wide>
+        <div className="grid gap-10 sm:grid-cols-[1fr_12rem]">
+          <div>
+            <List items={p.capabilities} />
+            <p className="mt-6 text-small text-ink-faint">{p.technologies.join(', ')}</p>
           </div>
-          <ScreenshotFrame shot={p.shots.mobile} className="mx-auto w-[12rem]" />
+          <ScreenshotFrame shot={p.shots.mobile} className="mx-auto w-[12rem]" sizes="12rem" />
         </div>
-      </Section>
+      </Block>
     </>
   )
 }

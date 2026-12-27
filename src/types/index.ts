@@ -18,6 +18,12 @@ export interface ProjectStatus {
   note: string
 }
 
+/** A real screenshot with design decisions pinned to the parts of the interface they shaped. */
+export interface PinnedShot {
+  shot: Shot
+  pins: { x: number; y: number; note: string }[]
+}
+
 export interface Decision {
   title: string
   body: string
@@ -39,6 +45,9 @@ export interface FeaturedProject {
   stack: string[]
   liveUrl?: string
   layout: 'lead' | 'phones' | 'split' | 'dark'
+  /** The project's own environment: background and text treatment for its chapter and case study. */
+  theme: 'agoyin' | 'cal' | 'orenia' | 'wolei'
+  pinned: PinnedShot
   cover: Shot
   previews: Shot[]
   context: string[]

@@ -110,9 +110,9 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div role="status" aria-live="polite">
-        <p className="label-signal">Message sent</p>
+        <p className="text-small font-semibold">Message sent</p>
 
-        <p className="mt-4 max-w-[24ch] font-display text-[2rem] leading-tight">
+        <p className="mt-4 max-w-[24ch] display text-big">
           Thanks, {form.name.split(' ')[0]} — I’ll get back to you shortly.
         </p>
 
@@ -128,7 +128,7 @@ export default function ContactForm() {
             setErrors({})
             setStatus('idle')
           }}
-          className="btn-secondary mt-7"
+          className="btn-line mt-7"
         >
           Send another message
         </button>
@@ -137,7 +137,7 @@ export default function ContactForm() {
   }
 
   const fieldClass = (hasError: boolean) =>
-    `field-input ${hasError ? 'border-signal' : ''}`
+    `field ${hasError ? 'border-error' : ''}`
 
   return (
     <form
@@ -188,7 +188,7 @@ export default function ContactForm() {
         />
 
         {errors.name && (
-          <p id="name-error" className="mt-2 text-sm text-signal">
+          <p id="name-error" className="mt-2 text-small font-semibold text-error">
             {errors.name}
           </p>
         )}
@@ -214,7 +214,7 @@ export default function ContactForm() {
         />
 
         {errors.email && (
-          <p id="email-error" className="mt-2 text-sm text-signal">
+          <p id="email-error" className="mt-2 text-small font-semibold text-error">
             {errors.email}
           </p>
         )}
@@ -231,7 +231,7 @@ export default function ContactForm() {
           name="projectType"
           value={form.projectType}
           onChange={(e) => update('projectType', e.target.value)}
-          className="field-input"
+          className="field"
         >
           <option value="">Select a project type</option>
 
@@ -262,7 +262,7 @@ export default function ContactForm() {
         />
 
         {errors.message && (
-          <p id="message-error" className="mt-2 text-sm text-signal">
+          <p id="message-error" className="mt-2 text-small font-semibold text-error">
             {errors.message}
           </p>
         )}
@@ -272,7 +272,7 @@ export default function ContactForm() {
       {status === 'error' && (
         <div
           role="alert"
-          className="text-sm leading-relaxed text-signal"
+          className="text-small font-semibold leading-relaxed text-error"
         >
           Something went wrong while sending your message. Please try again,
           or email me directly at oluwole.olusi@gmail.com.
@@ -283,7 +283,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-solid w-full sm:w-auto"
       >
         {status === 'submitting' ? (
           <>

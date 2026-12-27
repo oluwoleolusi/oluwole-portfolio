@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { navLinks, owner } from '../../data/site'
 
+/** Pages that open in the dark room take a dark header. */
+const darkRoutes = ['/about', '/contact']
+
 export default function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const panel = useRef<HTMLDivElement>(null)
+  const dark = darkRoutes.includes(location.pathname)
 
   // Closed menu stays out of the tab order and the accessibility tree.
   useEffect(() => {
@@ -35,25 +39,27 @@ export default function Header() {
   const isActive = (to: string) =>
     to.includes('#') ? location.pathname === '/' && location.hash === to.slice(1) : location.pathname.startsWith(to)
 
+  // Active page: a marker bar under the word. Hover previews the same bar.
   const linkClass = (to: string) =>
-    `relative py-2 text-[0.95rem] transition-colors duration-200 hover:text-ink ${
-      isActive(to) ? 'text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-signal' : 'text-ink-soft'
+    `relative inline-flex min-h-[44px] items-center font-semibold after:absolute after:inset-x-0 after:bottom-2 after:h-[3px] after:origin-left after:bg-mark after:transition-transform after:duration-200 after:ease-swap ${
+      isActive(to) ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
     }`
+
+  const tone = dark || open ? 'on-dark bg-room text-room-text' : 'bg-paper text-ink'
 
   return (
     <>
-      <header className={`sticky top-0 ${open ? 'z-[70]' : 'z-50'} border-b border-line bg-paper/90 backdrop-blur`}>
+      <header className={`sticky top-0 ${open ? 'z-[70]' : 'z-50'} ${tone}`}>
         <a
           href="#main"
-          className="absolute left-4 top-2 z-[90] -translate-y-20 rounded-full bg-ink px-4 py-2 text-paper transition-transform focus:translate-y-0"
+          className="absolute left-4 top-2 z-[90] -translate-y-24 bg-mark px-4 py-3 font-semibold text-ink transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
 
-        <nav aria-label="Main" className="container-folio flex h-[4.5rem] items-center justify-between">
-          <Link to="/" className="group flex items-baseline gap-3">
-            <span className="font-display text-[1.25rem] leading-none tracking-tight text-ink">{owner.name}</span>
-            <span className="hidden font-mono text-meta uppercase text-ink-faint lg:inline">Product Engineer</span>
+        <nav aria-label="Main" className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+          <Link to="/" className="display text-[1.55rem] leading-none tracking-[-0.01em]">
+            {owner.name}
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -68,26 +74,24 @@ export default function Header() {
                 </NavLink>
               ),
             )}
-            <a
-              href={owner.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-meta uppercase text-ink-soft transition-colors hover:text-ink"
-            >
-              GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+            <a href={owner.github} target="_blank" rel="noopener noreferrer" className={linkClass('github')}>
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
 
           <button
             type="button"
-            className="relative z-[80] -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
+            className={`relative z-[80] -mr-2 flex min-h-[44px] items-center gap-3 px-2 font-semibold md:hidden`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={`block h-px w-6 bg-ink transition-transform duration-300 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
-            <span className={`block h-px w-6 bg-ink transition-transform duration-300 ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            <span aria-hidden="true">{open ? 'Close' : 'Menu'}</span>
+            <span aria-hidden="true" className="flex h-5 w-6 flex-col justify-center gap-[5px]">
+              <span className={`block h-[2px] w-6 bg-current transition-transform duration-200 ease-swap ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+              <span className={`block h-[2px] w-6 bg-current transition-transform duration-200 ease-swap ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            </span>
           </button>
         </nav>
       </header>
@@ -95,28 +99,24 @@ export default function Header() {
       <div
         id="mobile-nav"
         ref={panel}
-        className={`fixed inset-0 z-[60] bg-paper transition-[opacity,visibility] duration-300 ease-folio md:hidden ${
+        className={`on-dark fixed inset-0 z-[60] bg-room text-room-text transition-[opacity,visibility] duration-300 ease-swap md:hidden ${
           open ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'
         }`}
       >
-        <div className="container-folio flex h-full flex-col justify-center gap-6 pb-16">
-          <p className="label">Menu</p>
+        <div className="wrap flex h-full flex-col justify-end gap-1 pb-12 pt-24">
           {navLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="font-display text-[2.75rem] leading-none text-ink">
+            <Link key={link.to} to={link.to} className="display py-1 text-[3.6rem] leading-[0.95] hover:text-mark focus-visible:text-mark">
               {link.label}
             </Link>
           ))}
-          <a
-            href={owner.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-display text-[2.75rem] leading-none text-ink"
-          >
-            GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a href={`mailto:${owner.email}`} className="mt-6 text-[1rem] text-ink-soft underline underline-offset-4">
-            {owner.email}
-          </a>
+          <div className="mt-10 flex flex-col gap-1 border-t border-room-line pt-6 text-room-soft">
+            <a href={`mailto:${owner.email}`} className="inline-flex min-h-[44px] items-center break-all">
+              {owner.email}
+            </a>
+            <a href={owner.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </>

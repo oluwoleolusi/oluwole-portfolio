@@ -1,3 +1,4 @@
+/** The owner's real portrait (651 × 651; a larger original would allow bigger crops). */
 export default function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
   return (
     <picture>
@@ -7,7 +8,7 @@ export default function Portrait({ className = '', priority = false }: { classNa
         alt="Portrait of Oluwole Olusi"
         width={651}
         height={651}
-        className={`aspect-square w-full rounded-[14px] object-cover ${className}`}
+        className={`block aspect-square w-full object-cover ${className}`}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
       />

@@ -1,42 +1,23 @@
-@import '@fontsource-variable/instrument-sans/wght.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
-
-/* Fraunces (SIL OFL 1.1, see /fonts/Fraunces-OFL.txt), self-hosted at stable paths so index.html can preload it. */
+/*
+ * Bricolage Grotesque (SIL OFL 1.1, /fonts/BricolageGrotesque-OFL.txt): one variable file for every role.
+ * Subset to Latin + ₦; axes opsz 12–96, wght 400–780, wdth 75–100. Preloaded from index.html.
+ */
 @font-face {
-  font-family: 'Fraunces Variable';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/fraunces-latin-ext-opsz-normal.woff2') format('woff2-variations');
-  unicode-range: U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1D9-1DA, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E43, U+1E46-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E5F, U+1E62-1E65, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+  font-weight: 400 780;
+  font-stretch: 75% 100%;
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2-variations');
 }
 
+/* Newsreader italic (SIL OFL 1.1, /fonts/Newsreader-OFL.txt): the annotation voice, static instance. */
 @font-face {
-  font-family: 'Fraunces Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
-  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EA7, U+1EAA-1EAD, U+1EB8-1EB9, U+1EBE-1EC1, U+1EC4-1EC7, U+1ECC-1ECD, U+1ED0-1ED3, U+1ED6-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
-}
-
-@font-face {
-  font-family: 'Fraunces Variable';
+  font-family: 'Newsreader';
   font-style: italic;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/fraunces-latin-ext-opsz-italic.woff2') format('woff2-variations');
-  unicode-range: U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1D9-1DA, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E43, U+1E46-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E5F, U+1E62-1E65, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
-}
-
-@font-face {
-  font-family: 'Fraunces Variable';
-  font-style: italic;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations');
-  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EA7, U+1EAA-1EAD, U+1EB8-1EB9, U+1EBE-1EC1, U+1EC4-1EC7, U+1ECC-1ECD, U+1ED0-1ED3, U+1ED6-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+  font-weight: 440;
+  src: url('/fonts/newsreader-italic.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -44,31 +25,50 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --focus: theme('colors.ink.DEFAULT');
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
   }
 
-  h1, h2, h3 {
-    @apply font-display font-normal text-ink;
-    font-optical-sizing: auto;
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold;
   }
 
   ::selection {
-    @apply bg-signal text-paper;
+    @apply bg-mark text-ink;
   }
 
   :focus-visible {
-    outline: 2px solid #B3361A;
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
+  /* Dark surfaces switch the focus ring to the marker. */
+  .on-dark {
+    --focus: theme('colors.mark');
+  }
+
+  /* A light surface inside a dark one (the contact sheet) restores the light-surface rules. */
+  .on-light {
+    --focus: theme('colors.ink.DEFAULT');
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -78,86 +78,132 @@
 }
 
 @layer components {
-  .container-folio {
-    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12;
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-5 sm:px-8 lg:px-12;
   }
 
-  .section-pad {
-    @apply py-20 sm:py-28;
+  /* Display voice: Bricolage at its condensed, high optical size. */
+  .display {
+    font-stretch: 76%;
+    font-weight: 740;
   }
 
-  /* Mono annotation label: ROLE, STATUS, 01 / PROBLEM */
-  .label {
-    @apply font-mono text-meta uppercase text-ink-faint;
+  .note {
+    @apply font-note italic;
+    font-weight: 440;
   }
 
-  .label-signal {
-    @apply font-mono text-meta uppercase text-signal;
+  .prose-col > * + * {
+    @apply mt-5;
   }
 
-  .lede {
-    @apply text-[1.125rem] leading-relaxed text-ink-soft sm:text-[1.25rem];
+  .prose-col p {
+    @apply leading-[1.65];
   }
 
-  .body-copy {
-    @apply text-[1.0625rem] leading-[1.7] text-ink-soft;
-  }
-
-  .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[0.95rem] font-medium text-paper
-           transition-colors duration-300 ease-folio hover:bg-signal
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-3 border-2 border-current px-6 text-[1rem] font-semibold
+           transition-[background-color,color,border-color] duration-200 ease-swap
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  .btn-secondary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink px-7 py-3 text-[0.95rem] font-medium text-ink
-           transition-colors duration-300 ease-folio hover:bg-ink hover:text-paper
-           disabled:cursor-not-allowed disabled:opacity-50;
+  /* Solid button: the surface's text colour as its fill; the marker on hover. */
+  .btn-solid {
+    @apply btn border-ink bg-ink text-paper hover:border-mark hover:bg-mark hover:text-ink;
   }
 
-  .link-arrow {
-    @apply inline-flex items-center gap-2 font-medium underline decoration-1 underline-offset-[6px]
-           transition-colors hover:decoration-signal;
-    text-decoration-color: currentColor;
+  .on-dark .btn-solid {
+    @apply border-room-text bg-room-text text-room hover:border-mark hover:bg-mark hover:text-ink;
   }
 
-  .link-arrow .arrow {
-    @apply transition-transform duration-300 ease-folio;
+  .on-light .btn-solid {
+    @apply border-ink bg-ink text-paper hover:border-mark hover:bg-mark hover:text-ink;
   }
 
-  .link-arrow:hover .arrow {
-    @apply translate-x-1;
+  .btn-line {
+    @apply btn hover:border-mark hover:bg-mark hover:text-ink;
   }
 
-  .field-input {
-    @apply w-full rounded-lg border border-ink/25 bg-paper px-4 py-3 text-[1rem] text-ink outline-none transition-colors
+  /* Links: underlined at rest; the marker highlights them on hover and focus. */
+  .link {
+    @apply underline decoration-1 underline-offset-[5px] transition-[background-size,color] duration-200 ease-swap;
+    background: linear-gradient(theme('colors.mark'), theme('colors.mark')) 0 100% / 0 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    @apply text-ink no-underline;
+    background-size: 100% 100%;
+  }
+
+  .field {
+    @apply block w-full border-2 border-ink/25 bg-white px-4 py-3 text-[1rem] text-ink outline-none transition-colors
            placeholder:text-ink-faint focus:border-ink;
   }
 
   .field-label {
-    @apply mb-2 block font-mono text-meta uppercase text-ink-soft;
+    @apply mb-2 block text-[0.95rem] font-semibold text-ink;
   }
 
   .shot {
-    @apply overflow-hidden rounded-[10px] bg-paper-deep ring-1 ring-ink/10;
+    @apply overflow-hidden rounded-[6px] bg-paper-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/10;
   }
 
   .shot-phone {
-    @apply overflow-hidden rounded-[22px] bg-paper-deep shadow-[0_24px_48px_-24px_rgba(23,21,15,0.35)] ring-1 ring-ink/10;
+    @apply overflow-hidden rounded-[22px] bg-paper-deep shadow-[0_30px_60px_-28px_rgba(0,0,0,0.5)] ring-1 ring-black/10;
   }
 
-  .rise {
-    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  /* A pinned decision marker: numbered so the image and the list read together. */
+  .pin {
+    @apply flex h-8 w-8 items-center justify-center rounded-full bg-mark text-[0.9rem] font-bold text-ink;
+    box-shadow:
+      0 0 0 3px rgba(19, 18, 16, 0.85),
+      0 6px 18px rgba(0, 0, 0, 0.35);
   }
 }
 
-@keyframes rise {
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* Motion: two behaviours only. Everything is static under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero's inline work settles into the sentence once, on load. */
+  .settle {
+    animation: settle 700ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  }
+
+  /* Chapter screens drift slightly against their text as they cross the viewport: depth, not decoration. */
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: scale(0.6);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, var(--drift, 5%), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--drift, 5%) * -1), 0);
   }
 }

@@ -7,25 +7,16 @@ interface Props {
 }
 
 export default function ProjectNav({ previous, next }: Props) {
+  const cell = 'group block px-5 py-10 transition-colors duration-200 ease-swap hover:bg-mark focus-visible:bg-mark sm:px-10 lg:py-14'
   return (
-    <nav aria-label="More projects" className="grid border-t border-line sm:grid-cols-2">
-      <Link
-        to={`/work/${previous.slug}`}
-        className="group border-b border-line px-5 py-10 transition-colors hover:bg-paper-deep sm:border-b-0 sm:border-r sm:px-10"
-      >
-        <span className="label">← Previous</span>
-        <span className="mt-3 block font-display text-[1.75rem] leading-tight transition-colors group-hover:text-signal sm:text-[2.25rem]">
-          {previous.title}
-        </span>
+    <nav aria-label="More projects" className="grid border-y-2 border-ink sm:grid-cols-2">
+      <Link to={`/work/${previous.slug}`} className={`${cell} border-b border-line sm:border-b-0 sm:border-r`}>
+        <span className="text-small font-semibold text-ink-soft group-hover:text-ink">Previous</span>
+        <span className="display mt-2 block text-big">{previous.title}</span>
       </Link>
-      <Link
-        to={`/work/${next.slug}`}
-        className="group px-5 py-10 text-right transition-colors hover:bg-paper-deep sm:px-10"
-      >
-        <span className="label">Next →</span>
-        <span className="mt-3 block font-display text-[1.75rem] leading-tight transition-colors group-hover:text-signal sm:text-[2.25rem]">
-          {next.title}
-        </span>
+      <Link to={`/work/${next.slug}`} className={`${cell} sm:text-right`}>
+        <span className="text-small font-semibold text-ink-soft group-hover:text-ink">Next</span>
+        <span className="display mt-2 block text-big">{next.title}</span>
       </Link>
     </nav>
   )

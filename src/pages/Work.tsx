@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { conceptProjects, featuredProjects } from '../data/projects'
+import { featuredProjects } from '../data/projects'
 import ScreenshotFrame from '../components/ui/ScreenshotFrame'
-import StatusTag from '../components/project/StatusTag'
-import ConceptCard from '../components/project/ConceptCard'
+import ConceptIndex from '../components/project/ConceptIndex'
+import { themeClass } from '../lib/themes'
 import ContactClose from '../components/ui/ContactClose'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -15,73 +15,85 @@ export default function Work() {
 
   return (
     <>
-      <section className="container-folio pb-12 pt-14 sm:pt-20">
-        <p className="label-signal">Work</p>
-        <h1 className="mt-4 max-w-[18ch] text-huge">Products, from first decision to deployment.</h1>
-        <p className="lede mt-6 max-w-[56ch]">
+      <section className="wrap pb-14 pt-10 sm:pt-14 lg:pb-20">
+        <h1 className="display max-w-[16ch] text-mega">Products, from first decision to deployment.</h1>
+        <p className="mt-8 max-w-[56ch] text-lede text-ink-soft">
           Four featured projects with their real status, followed by earlier concept builds. Each case study covers the
           problem, the decisions, what was built and how it was verified.
         </p>
       </section>
 
-      <section aria-labelledby="featured-title" className="container-folio">
+      <section aria-labelledby="featured-title">
         <h2 id="featured-title" className="sr-only">
           Featured projects
         </h2>
-        <ol className="border-t border-ink">
-          {featuredProjects.map((p, i) => (
-            <li key={p.slug} className="border-b border-line">
-              <Link
-                to={`/work/${p.slug}`}
-                className="group grid gap-6 py-8 sm:py-10 md:grid-cols-12 md:items-center md:gap-8"
-              >
-                <span className="font-mono text-meta text-signal md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
-                <div className="md:col-span-5">
-                  <h3 className="text-[2rem] leading-tight transition-colors group-hover:text-signal sm:text-[2.5rem]">
-                    {p.title}
+        <ol className="wrap border-t-2 border-ink">
+          {featuredProjects.map((p, i) => {
+            const phones = p.cover.kind === 'mobile'
+            return (
+              <li key={p.slug} className="grid gap-8 border-b border-line py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
+                <div className="lg:col-span-5">
+                  <p className="text-small font-semibold text-ink-soft">
+                    <span className="tabular">{i + 1}</span>
+                    <span className="mx-2" aria-hidden="true">
+                      /
+                    </span>
+                    {p.category}, {p.period}
+                  </p>
+                  <h3 className="display mt-3 text-huge">
+                    <Link to={`/work/${p.slug}`} className="hover:underline hover:decoration-2 hover:underline-offset-[0.12em]">
+                      {p.title}
+                    </Link>
                   </h3>
-                  <p className="mt-3 max-w-[48ch] text-[1rem] leading-relaxed text-ink-soft">{p.summary}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <StatusTag label={p.status.label} />
-                    <span className="font-mono text-meta uppercase text-ink-faint">{p.category}</span>
-                    <span className="font-mono text-meta uppercase text-ink-faint">{p.period}</span>
-                  </div>
+                  <p className="mt-5 max-w-[44ch] text-ink-soft">{p.summary}</p>
+                  <p className="mt-5">
+                    <strong className="mr-2 bg-mark px-1.5 font-semibold">{p.status.label}</strong>
+                    <span className="text-small text-ink-soft">{p.role}</span>
+                  </p>
+                  <Link to={`/work/${p.slug}`} className="btn-solid mt-8">
+                    Read the case study<span className="sr-only">: {p.title}</span>
+                  </Link>
                 </div>
-                <div className="md:col-span-6">
-                  {p.cover.kind === 'mobile' ? (
-                    <div className="grid grid-cols-3 gap-3 rounded-[10px] bg-paper-deep p-4 sm:gap-4 sm:p-6">
+                {/* The project's own environment as a window: real screens, the product's colour. */}
+                <Link
+                  to={`/work/${p.slug}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className={`group block overflow-hidden px-6 pt-8 sm:px-12 sm:pt-12 lg:col-span-7 ${themeClass[p.theme]}`}
+                >
+                  {phones ? (
+                    <div className="mx-auto grid max-w-[34rem] grid-cols-3 gap-3 transition-transform duration-500 ease-settle group-hover:-translate-y-3 sm:gap-5">
                       {[p.cover, ...p.previews].slice(0, 3).map((s) => (
-                        <ScreenshotFrame key={s.base} shot={s} />
+                        <ScreenshotFrame key={s.base} shot={s} className="rounded-b-none" sizes="(min-width: 1024px) 12vw, 28vw" />
                       ))}
                     </div>
                   ) : (
                     <ScreenshotFrame
                       shot={p.cover}
-                      sizes="(min-width: 768px) 45vw, 100vw"
-                      className="transition-transform duration-500 ease-folio group-hover:-translate-y-1"
+                      className="rounded-b-none transition-transform duration-500 ease-settle group-hover:-translate-y-3"
+                      sizes="(min-width: 1024px) 52vw, 100vw"
                     />
                   )}
-                </div>
-              </Link>
-            </li>
-          ))}
+                </Link>
+              </li>
+            )
+          })}
         </ol>
       </section>
 
-      <section aria-labelledby="concept-title" className="section-pad">
-        <div className="container-folio">
-          <p className="label">Earlier experiments</p>
-          <h2 id="concept-title" className="mt-3 text-[1.9rem] leading-tight sm:text-[2.25rem]">
-            Concept builds
-          </h2>
-          <p className="mt-4 max-w-[60ch] text-[0.98rem] leading-relaxed text-ink-soft">
-            Frontend-only demos with sample data. Their forms and checkouts are working demonstrations; nothing is sent,
-            charged or stored outside your browser.
-          </p>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {conceptProjects.map((p) => (
-              <ConceptCard key={p.slug} project={p} />
-            ))}
+      <section aria-labelledby="concepts-title" className="py-24 sm:py-28">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <h2 id="concepts-title" className="display text-big lg:col-span-6">
+              Earlier experiments
+            </h2>
+            <p className="max-w-[48ch] text-ink-soft lg:col-span-5 lg:col-start-8">
+              Frontend concept builds made to practise specific kinds of product and interface. They are not client
+              projects, and each runs as a self-contained demo.
+            </p>
+          </div>
+          <div className="mt-12">
+            <ConceptIndex />
           </div>
         </div>
       </section>

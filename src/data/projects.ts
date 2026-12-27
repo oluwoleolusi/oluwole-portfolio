@@ -32,6 +32,15 @@ export const featuredProjects: FeaturedProject[] = [
     stack: ['React', 'TypeScript', 'Vite', 'Supabase (PostgreSQL, Auth, Storage, Edge Functions)', 'Paystack', 'Netlify'],
     liveUrl: 'https://agoyinsaucespecial.com',
     layout: 'lead',
+    theme: 'agoyin',
+    pinned: {
+      shot: d(`${AGOYIN}/litre`, 'Agoyin litre ordering page: a tub of sauce, the price per litre, a litre selector set to 4, an estimated price of ₦62,600 and an Add to cart button.'),
+      pins: [
+        { x: 80, y: 70, note: 'An estimate only. The price charged is quoted by PostgreSQL at checkout.' },
+        { x: 69, y: 77, note: 'The cart keeps product IDs and quantities, never prices.' },
+        { x: 77, y: 44, note: 'Litre orders are made to order, so they carry no stock count of their own.' },
+      ],
+    },
     cover: d(`${AGOYIN}/home`, 'Agoyin Sauce Special homepage: a dark hero with a plate of Ewa Agoyin and the headline “The taste of Ewa Agoyin, ready when you are.”'),
     previews: [m(`${AGOYIN}/product-mobile`, 'Agoyin product page on a phone, showing the 800g jar, price and a sticky Add to cart bar.')],
     context: [
@@ -112,6 +121,15 @@ export const featuredProjects: FeaturedProject[] = [
     },
     stack: ['Expo', 'React Native', 'TypeScript', 'SQLite', 'IndexedDB', 'Workbox', 'Supabase', 'Cloudflare Pages'],
     layout: 'phones',
+    theme: 'cal',
+    pinned: {
+      shot: m(`${CAL}/add-food`, 'Add food sheet: recent foods as chips, Food or meal and Total calories fields, and a Fewer options toggle above time, photo and protein fields.'),
+      pins: [
+        { x: 4, y: 7, note: 'Recent foods are one tap away.' },
+        { x: 62, y: 30, note: 'Two fields are required: a name and calories.' },
+        { x: 33, y: 40.5, note: 'Time, photo and protein wait behind More options.' },
+      ],
+    },
     cover: m(`${CAL}/today`, 'Calorie tracker Today screen showing 1,345 kcal eaten and four synthetic diary entries with times and protein.'),
     previews: [
       m(`${CAL}/add-food`, 'Add food sheet with recent foods as one-tap chips, name and calories fields, and More options open for time, photo and protein.'),
@@ -191,6 +209,15 @@ export const featuredProjects: FeaturedProject[] = [
     },
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase (PostgreSQL 17, Auth, Storage)', 'Playwright', 'Vitest'],
     layout: 'split',
+    theme: 'orenia',
+    pinned: {
+      shot: d(`${ORENIA}/receive`, 'ORENIA Receive stock form with nine synthetic jewellery items, quantities, unit prices, allocated cost and landed unit cost columns, and an additional costs section.'),
+      pins: [
+        { x: 47.5, y: 13, note: 'Receiving posts a ledger movement. On-hand stock is never typed over.' },
+        { x: 90, y: 13, note: 'Extra costs are spread across the items, giving each one a landed unit cost.' },
+        { x: 41, y: 94, note: 'Transport and customs are capitalised into stock, not lost as expenses.' },
+      ],
+    },
     cover: d(`${ORENIA}/dashboard`, 'ORENIA dashboard for a synthetic demo business: sales today, this month’s revenue and gross profit, and stock counts including low and out-of-stock items.'),
     previews: [m(`${ORENIA}/mobile`, 'ORENIA dashboard on a phone: New order and Receive stock buttons above sales totals for a synthetic demo business.')],
     context: [
@@ -271,6 +298,14 @@ export const featuredProjects: FeaturedProject[] = [
     stack: ['Astro', 'React islands', 'TypeScript', 'Custom CSS', 'Content collections', 'Netlify Forms'],
     liveUrl: 'https://woleisway.netlify.app',
     layout: 'dark',
+    theme: 'wolei',
+    pinned: {
+      shot: d(`${WOLEI}/collaborations`, 'Wolei Sway Collaborations page: four featured credits with artwork, roles such as vocals, mixing and mastering, the artist and year, and Apple Music links.'),
+      pins: [
+        { x: 47.5, y: 69, note: 'Each credit is typed content: role, artist, year and link. A new credit is data, not a new layout.' },
+        { x: 62, y: 37, note: 'Artwork on the site is an optimised copy. The originals stay read-only.' },
+      ],
+    },
     cover: d(`${WOLEI}/home`, 'Wolei Sway homepage: a dark hero with a portrait of the artist in a checked hat and a large script wordmark.'),
     previews: [m(`${WOLEI}/home-mobile`, 'Wolei Sway homepage on a phone, with the portrait above the wordmark and two buttons.')],
     context: [
